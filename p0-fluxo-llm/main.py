@@ -1,10 +1,12 @@
+import os
 from src.config import carregar_configuracao
 from src.prompt_builder import montar_prompt_black_friday
 from src.llm_client import consultar_llm
 
 def main():
     print("=== Guia Inteligente de Compras — Black Friday ===")
-    produto = input("Digite o nome do produto que deseja pesquisar: ")
+    produto = os.getenv("PRODUTO_TESTE", "Cafeteira elétrica")
+    print(f"Produto pesquisado: {produto}")
 
     config = carregar_configuracao()
     mensagens = montar_prompt_black_friday(produto)
