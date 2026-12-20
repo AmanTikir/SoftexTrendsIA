@@ -7,7 +7,8 @@ from src.prompt_builder import validar_produto, construir_mensagens
 from src.llm_client import consultar_llm
 from src.exceptions import ErroConfiguracao, ErroEntradaUsuario, ErroComunicacaoLLM
 
-def test_configuracao_ausente(monkeypatch):
+@patch("src.config.load_dotenv")
+def test_configuracao_ausente(mock_load_dotenv, monkeypatch):
     monkeypatch.setenv("DEVEL_API_KEY", "")
     monkeypatch.setenv("DEVEL_BASE_URL", "https://llm-internal.softex:9001/v1")
     monkeypatch.setenv("DEVEL_MODEL_NAME", "qwen3.5:9b-q4_K_M")
